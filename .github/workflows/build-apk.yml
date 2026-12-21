@@ -1,0 +1,53 @@
+name: Compila APK Salvadaclaudio
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Bundle offline JS libraries (Chart.js, PDF.js, SheetJS)
+        run: node scripts/bundle-vendor.mjs
+
+      - name: Generate & configure native Android project
+        run: |
+          npx cap add android
+          node scripts/configure-android.mjs
+          npx cap sync android
+
+      - name: Build Android APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Prepare APK artifact
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Salvadaclaudio-v1.8.1-zerodata.apk
+
+      - name: Upload Salvadaclaudio-v1.8.1-zerodata.apk
+        uses: actions/upload-artifact@v4
+        with:
+          name: Salvadaclaudio-APK
+          path: Salvadaclaudio-v1.8.1-zerodata.apk
+          retention-days: 30

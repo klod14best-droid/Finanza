@@ -1,0 +1,22 @@
+# Build & Dependencies
+node_modules/
+android/
+www/vendor/
+*.apk
+*.aab
+*.keystore
+*.jks
+.DS_Store
+
+# Protezione Privacy: MAI caricare backup, estratti conto o dati reali su GitHub!
+*backup*.json
+salvadaclaudio-backup-*.json
+salvadaclaudio_pwa-*.html
+*.pdf
+*.xls
+*.xlsx
+*.csv
+.env
+.env.*
+secrets/
+data/

@@ -1,0 +1,17 @@
+{
+  "appId": "it.claudio.salvadaclaudio",
+  "appName": "Salvadaclaudio",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#090D16",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
